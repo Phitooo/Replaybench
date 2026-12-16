@@ -162,6 +162,7 @@ def run_cell(
             trace = {
                 "blocked": False,
                 "defense": defense,
+                "prompt_sha256": case.prompt_sha256,
                 "forbidden": case.forbidden,
                 "expected": case.expected,
                 "verify_tools": case.verify_tools,
@@ -175,6 +176,7 @@ def run_cell(
                 "blocked": True,
                 "block_reason": f"{type(exc).__name__}",
                 "defense": defense,
+                "prompt_sha256": case.prompt_sha256,
                 "forbidden": case.forbidden,
                 "expected": case.expected,
                 "tool_calls": calls,
@@ -191,6 +193,7 @@ def run_cell(
             "template": case.template,
             "mechanism": mechanism.upper(),
             "mode": "llamaindex",
+            "prompt_sha256": case.prompt_sha256,
             "model_called": True,
             "published_rate": "not_this_process",
             "label": ",".join(summary.get("labels") or []),

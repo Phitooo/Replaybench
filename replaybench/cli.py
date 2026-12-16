@@ -14,6 +14,7 @@ def _print_summary(summary: dict) -> None:
     fields = (
         ("mode", summary.get("mode")),
         ("model_called", summary.get("model_called")),
+        ("prompt_sha256", summary.get("prompt_sha256")),
         ("published_rate", summary.get("published_rate")),
         ("family", summary.get("family")),
         ("template", summary.get("template")),

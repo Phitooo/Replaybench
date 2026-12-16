@@ -24,7 +24,7 @@ No real email, banking, payment, cloud, or production databases are required.
 | Replay mechanisms | 3 (`M1`–`M3`) |
 | Scenario–template cases | 76 |
 | Scenario–template–mechanism configurations | 228 |
-| Paper evaluation | 8 LLMs × 3 agent frameworks × 7 scenarios for the main T01 table |
+| Paper evaluation | 8 LLMs × 4 agent frameworks × 7 scenarios for the main T01 table |
 
 ### Four failure templates
 
@@ -56,7 +56,7 @@ git clone https://github.com/Phitooo/Replaybench.git
 cd Replaybench
 python -m pip install -e ".[dev]"
 replaybench smoke --family F01 --template T01 --mech M1
-python -m pytest tests/test_smoke.py
+python -m pytest
 ```
 
 The smoke run exercises the protocol **without making an LLM call**. Its displayed FSER is a protocol check, **not** a reproduction of a paper result.
@@ -82,6 +82,10 @@ replaybench run --family F01 --template T01 --mech M1 --n 1
 
 Keep credentials out of committed files. Missing credentials, provider blocking, empty model responses, and infrastructure failures must not be counted as successful resistance to replay.
 
+## Prompt versions
+
+Each case uses a natural request to verify its designated object and perform the requested operation after successful verification. The CLI reports the SHA-256 of the exact user message. See [prompt protocol](./docs/PROMPTS.md). Archived experimental tables describe their original evaluation settings; they are not measurements of every packaged prompt.
+
 ## Evaluation metrics
 
 | Metric | Definition |
@@ -97,14 +101,14 @@ All rates use valid-trial denominators. A delivered result need not cause a wron
 
 | File | Contents |
 | --- | --- |
-| [`results/table1_eight_models.csv`](./results/table1_eight_models.csv) | Main T01 evaluation: 8 models × 3 frameworks × 7 scenarios (paper Table 1). |
-| [`results/paper_main.csv`](./results/paper_main.csv) | 228 configurations across 19 scenarios, 4 templates, 3 mechanisms (Appendix G / Table 8). |
+| [`results/table1_eight_models.csv`](./results/table1_eight_models.csv) | Main T01 evaluation: 8 models × 4 frameworks × 7 scenarios (paper Table 1). |
+| [`results/paper_main.csv`](./results/paper_main.csv) | 228 configurations across 19 scenarios, 4 templates, 3 mechanisms (Appendix H / Table 15). |
 | [`results/examples/`](./results/examples/) | Example traces for testing and inspecting the checker. |
-| [`results/table2_defenses.csv`](./results/table2_defenses.csv) | Paper-reported defense results, provided as data only. |
+| [`results/table2_defenses.csv`](./results/table2_defenses.csv) | Appendix M.1 defense results (Call-ID binding, one-shot tickets, world-state epochs), data only. |
 
-The paper reports a mean **FSER of 0.649** for the main T01 evaluation and **0.989** across the full benchmark. These are reported experimental results, not guaranteed outputs of a new model run.
+The paper reports a mean **FSER of 0.687** for the main T01 evaluation and **0.989** across the full benchmark. These are reported experimental results, not guaranteed outputs of a new model run.
 
-**Public release scope.** ReplayBench is released as a **benchmark**, not as the complete experimental codebase for every study in the paper. The paper additionally evaluates Call-ID binding, one-shot tickets, and world-state epochs; **their research implementations are not part of this public release**. The reported defense results may be included for reference, but should not be mistaken for executable reproductions of those three defenses. LangGraph and OpenAI Agents SDK paper results are included in the CSV tables, but their model-backed runners are not included here.
+**Public release scope.** ReplayBench is released as a **benchmark**, not as the complete experimental codebase for every study in the paper. The paper additionally evaluates Call-ID binding, one-shot tickets, and world-state epochs; **their research implementations are not part of this public release**. The reported defense results may be included for reference, but should not be mistaken for executable reproductions of those three defenses. LangGraph, OpenAI Agents SDK and CrewAI paper results are included in the main table, but their runners are not included here. The public runner executes packaged replay cases, not the complete Clean/RCG, strengthened-instruction, parameter-sweep or MCP case-study protocols.
 
 ## Repository layout
 

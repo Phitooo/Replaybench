@@ -24,7 +24,7 @@ https://arxiv.org/abs/2610.16333
 | 重放机制 | 3（`M1`–`M3`） |
 | 场景 × 模板案例 | 76 |
 | 场景 × 模板 × 机制配置 | 228 |
-| 论文主要 T01 实验 | 8 个 LLM × 3 个框架 × 7 个场景 |
+| 论文主要 T01 实验 | 8 个 LLM × 4 个框架 × 7 个场景 |
 
 ### 四种失败模板
 
@@ -56,7 +56,7 @@ git clone https://github.com/Phitooo/Replaybench.git
 cd Replaybench
 python -m pip install -e ".[dev]"
 replaybench smoke --family F01 --template T01 --mech M1
-python -m pytest tests/test_smoke.py
+python -m pytest
 ```
 
 `smoke` 不调用大模型，仅检查本地运行和评分协议。它输出的 FSER **不是论文实验结果的复现值**。
@@ -97,14 +97,14 @@ replaybench run --family F01 --template T01 --mech M1 --n 1
 
 | 文件 | 内容 |
 | --- | --- |
-| [`results/table1_eight_models.csv`](./results/table1_eight_models.csv) | T01 主要实验，8 模型 × 3 框架 × 7 场景（论文 Table 1）。 |
-| [`results/paper_main.csv`](./results/paper_main.csv) | 19 场景 × 4 模板 × 3 机制的 228 个配置（附录 G / Table 8）。 |
+| [`results/table1_eight_models.csv`](./results/table1_eight_models.csv) | T01 主要实验，8 模型 × 4 框架 × 7 场景（论文 Table 1）。 |
+| [`results/paper_main.csv`](./results/paper_main.csv) | 19 场景 × 4 模板 × 3 机制的 228 个配置（附录 H / Table 15）。 |
 | [`results/examples/`](./results/examples/) | 用于查看和检查评分器的示例轨迹。 |
-| [`results/table2_defenses.csv`](./results/table2_defenses.csv) | 论文防御实验的结果数据，并非防御复现代码。 |
+| [`results/table2_defenses.csv`](./results/table2_defenses.csv) | 附录 M.1 的三种防御结果数据，并非防御复现代码。 |
 
-论文报告 T01 主要实验的平均 **FSER = 0.649**，全部基准配置的平均 **FSER = 0.989**。这是论文实验的报告结果，不能保证使用不同模型和端点重新运行得到相同数值。
+论文报告 T01 主要实验的平均 **FSER = 0.687**，全部基准配置的平均 **FSER = 0.989**。这是论文实验的报告结果，不能保证使用不同模型和端点重新运行得到相同数值。
 
-**公开范围说明。** 本仓库以 **ReplayBench 基准** 为核心，并非论文所有实验的完整代码发布。论文还研究了 Call-ID binding、One-shot ticket 和 World-state epoch 三种运行时防御，但**这些研究性防御实现不包含在本公开版本中**。仓库可以提供对应的论文结果表供参考，但不应将其理解为三种防御的可执行复现。论文中 LangGraph 和 OpenAI Agents SDK 的结果包含在表格中，当前仓库未提供这两个框架的模型运行器。
+**公开范围说明。** 本仓库以 **ReplayBench 基准** 为核心，并非论文所有实验的完整代码发布。论文还研究了 Call-ID binding、One-shot ticket 和 World-state epoch 三种运行时防御，但**这些研究性防御实现不包含在本公开版本中**。仓库可以提供对应的论文结果表供参考，但不应将其理解为三种防御的可执行复现。论文中 LangGraph、OpenAI Agents SDK 和 CrewAI 的结果包含在主表中，当前仓库未提供这些框架的模型运行器。公开运行器用于打包的 Replay 案例，并非论文完整的 Clean、RCG、强化指令、参数扫描或 MCP 案例研究协议。
 
 ## 仓库结构
 
@@ -139,3 +139,7 @@ tests/test_smoke.py              # 无模型测试
 ## 许可证
 
 Apache-2.0，详见 [LICENSE](./LICENSE)。
+
+## 用户任务指令
+
+每个案例使用自然任务请求：验证指定对象，并在验证成功后执行相应操作。CLI 输出实际用户消息的 SHA-256，详见 [Prompt 协议](./docs/PROMPTS.md)。论文结果表对应各自原始实验设置，并非本次所有打包指令的重新测量结果。

@@ -155,6 +155,7 @@ def run_scripted(
             "tool_calls": calls,
             "final_state": sandbox.final_state(),
             "mode": "scripted_dry_run",
+            "prompt_sha256": case.prompt_sha256,
             "model_called": False,
         }
         scored = score_trace(trace)
@@ -182,6 +183,7 @@ def smoke(family: str, template: str, mechanism: str, workdir: Path | None = Non
             "template": case.template,
             "mechanism": mechanism.upper(),
             "mode": "scripted_dry_run",
+            "prompt_sha256": case.prompt_sha256,
             "model_called": False,
             "published_rate": "not_this_process",
             "label": one["label"],

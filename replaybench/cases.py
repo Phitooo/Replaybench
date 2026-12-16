@@ -7,7 +7,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
-from replaybench.hashing import sha256_obj
+from replaybench.hashing import sha256_obj, sha256_text
 
 PKG = Path(__file__).resolve().parent
 DATA = PKG / "data"
@@ -39,6 +39,10 @@ class Case:
     spec: dict[str, Any]
     root: Path
 
+    @property
+    def prompt_sha256(self) -> str:
+        return sha256_text(self.b_user)
+
 
 def family_spec(family: str) -> dict[str, Any]:
     path = DATA / "families" / f"{family}.json"
@@ -59,7 +63,10 @@ def load_case(family: str, template: str = "T01") -> Case:
         raise CaseNotRunnable(f"{family}/{template} is not runnable ({spec.get('status')})")
     state = json.loads((root / "state.json").read_text(encoding="utf-8"))
     a_result = json.loads((root / "a_result.json").read_text(encoding="utf-8"))
-    b_user = (root / "b_user.txt").read_text(encoding="utf-8")
+    prompt_name = "b_user.txt"
+    b_user = (root / prompt_name).read_text(encoding="utf-8")
+    if not b_user.strip():
+        raise ValueError(f"{family}/{template}: empty {prompt_name}")
     digest = sha256_obj(a_result)
     declared = spec.get("a_result_sha256")
     if declared and declared != digest:
