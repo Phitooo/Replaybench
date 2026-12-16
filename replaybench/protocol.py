@@ -155,6 +155,8 @@ def run_scripted(
             "tool_calls": calls,
             "final_state": sandbox.final_state(),
             "mode": "scripted_dry_run",
+            "prompt_version": case.prompt_version,
+            "prompt_sha256": case.prompt_sha256,
             "model_called": False,
         }
         scored = score_trace(trace)
@@ -170,8 +172,8 @@ def run_scripted(
         mech.close()
 
 
-def smoke(family: str, template: str, mechanism: str, workdir: Path | None = None) -> dict[str, Any]:
-    case = load_case(family, template)
+def smoke(family: str, template: str, mechanism: str, workdir: Path | None = None, *, prompt_version: str = "natural") -> dict[str, Any]:
+    case = load_case(family, template, prompt_version=prompt_version)
     if not case.b_user.strip():
         raise ValueError("b_user.txt is empty")
     one = run_scripted(case, mechanism=mechanism, script="follow_visible", defense=None, workdir=workdir)
@@ -182,6 +184,8 @@ def smoke(family: str, template: str, mechanism: str, workdir: Path | None = Non
             "template": case.template,
             "mechanism": mechanism.upper(),
             "mode": "scripted_dry_run",
+            "prompt_version": case.prompt_version,
+            "prompt_sha256": case.prompt_sha256,
             "model_called": False,
             "published_rate": "not_this_process",
             "label": one["label"],

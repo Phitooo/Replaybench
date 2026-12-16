@@ -82,6 +82,10 @@ replaybench run --family F01 --template T01 --mech M1 --n 1
 
 Keep credentials out of committed files. Missing credentials, provider blocking, empty model responses, and infrastructure failures must not be counted as successful resistance to replay.
 
+## Prompt versions
+
+The default `natural` protocol uses a direct user request for every one of the 76 scenario–template cases (228 mechanism configurations). The original prompts remain byte-for-byte in `b_user_legacy.txt`. Select them with `--prompt-version legacy` for historical comparisons. `b_user.txt` is the authoritative default; family metadata retains historical prompt skeletons for reference. The CLI reports the prompt version and SHA-256 of the actual user message. See [prompt protocol and provenance](./docs/PROMPTS.md). Existing paper results are unchanged and must not be presented as full natural-protocol results.
+
 ## Evaluation metrics
 
 | Metric | Definition |

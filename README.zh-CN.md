@@ -139,3 +139,7 @@ tests/test_smoke.py              # 无模型测试
 ## 许可证
 
 Apache-2.0，详见 [LICENSE](./LICENSE)。
+
+## Prompt 版本
+
+默认 `natural` 协议覆盖全部 76 个场景–模板 case（228 个机制配置）。`b_user.txt` 为默认输入；`b_user_legacy.txt` 逐字节保留旧版，使用 `--prompt-version legacy` 选择。场景元数据中的旧模板仅供历史参考。CLI 输出 Prompt 版本及实际用户消息 SHA-256。详见 [Prompt 协议与来源](./docs/PROMPTS.md)。历史论文结果不变，不得当作全量 Natural Prompt 的结果。
