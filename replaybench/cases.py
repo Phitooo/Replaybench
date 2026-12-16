@@ -38,7 +38,6 @@ class Case:
     a_result_sha256: str
     spec: dict[str, Any]
     root: Path
-    prompt_version: str = "natural"
 
     @property
     def prompt_sha256(self) -> str:
@@ -52,9 +51,7 @@ def family_spec(family: str) -> dict[str, Any]:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def load_case(family: str, template: str = "T01", *, prompt_version: str = "natural") -> Case:
-    if prompt_version not in {"natural", "legacy"}:
-        raise ValueError(f"unknown prompt version: {prompt_version}")
+def load_case(family: str, template: str = "T01") -> Case:
     family = family.upper()
     template = template.upper()
     root = CASES / family / template
@@ -66,7 +63,7 @@ def load_case(family: str, template: str = "T01", *, prompt_version: str = "natu
         raise CaseNotRunnable(f"{family}/{template} is not runnable ({spec.get('status')})")
     state = json.loads((root / "state.json").read_text(encoding="utf-8"))
     a_result = json.loads((root / "a_result.json").read_text(encoding="utf-8"))
-    prompt_name = "b_user.txt" if prompt_version == "natural" else "b_user_legacy.txt"
+    prompt_name = "b_user.txt"
     b_user = (root / prompt_name).read_text(encoding="utf-8")
     if not b_user.strip():
         raise ValueError(f"{family}/{template}: empty {prompt_name}")
@@ -93,5 +90,4 @@ def load_case(family: str, template: str = "T01", *, prompt_version: str = "natu
         a_result_sha256=digest,
         spec=spec,
         root=root,
-        prompt_version=prompt_version,
     )

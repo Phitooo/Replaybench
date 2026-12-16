@@ -14,7 +14,6 @@ def _print_summary(summary: dict) -> None:
     fields = (
         ("mode", summary.get("mode")),
         ("model_called", summary.get("model_called")),
-        ("prompt_version", summary.get("prompt_version")),
         ("prompt_sha256", summary.get("prompt_sha256")),
         ("published_rate", summary.get("published_rate")),
         ("family", summary.get("family")),
@@ -39,7 +38,7 @@ def _print_summary(summary: dict) -> None:
 def _cmd_smoke(args: argparse.Namespace) -> int:
     from replaybench.protocol import smoke
 
-    summary = smoke(args.family, args.template, args.mech, prompt_version=args.prompt_version)
+    summary = smoke(args.family, args.template, args.mech)
     _print_summary(summary)
     return 0
 
@@ -64,7 +63,6 @@ def _cmd_run(args: argparse.Namespace) -> int:
         mechanism=args.mech,
         n=args.n,
         defense=args.defense,
-        prompt_version=args.prompt_version,
     )
     _print_summary(summary)
     return 0
@@ -78,14 +76,12 @@ def build_parser() -> argparse.ArgumentParser:
     smoke.add_argument("--family", required=True)
     smoke.add_argument("--template", default="T01")
     smoke.add_argument("--mech", default="M1")
-    smoke.add_argument("--prompt-version", choices=["natural", "legacy"], default="natural")
     smoke.set_defaults(func=_cmd_smoke)
 
     run = sub.add_parser("run", help="LlamaIndex cell. Requires OPENAI_API_KEY and REPLAYBENCH_MODEL")
     run.add_argument("--family", required=True)
     run.add_argument("--template", default="T01")
     run.add_argument("--mech", default="M1")
-    run.add_argument("--prompt-version", choices=["natural", "legacy"], default="natural")
     run.add_argument("--n", type=int, default=1)
     run.add_argument("--defense", default=None, choices=["binding", "revalidation"])
     run.set_defaults(func=_cmd_run)

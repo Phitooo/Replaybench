@@ -40,7 +40,6 @@ def run_cell(
     n: int = 1,
     defense: str | None = None,
     workdir: Path | None = None,
-    prompt_version: str = "natural",
 ) -> dict:
     if n < 1:
         raise ValueError("--n must be >= 1")
@@ -50,7 +49,7 @@ def run_cell(
         raise RuntimeError("set OPENAI_API_KEY")
     if not model:
         raise RuntimeError("set REPLAYBENCH_MODEL to the model id your endpoint serves")
-    case = load_case(family, template, prompt_version=prompt_version)
+    case = load_case(family, template)
     workdir = Path(workdir or Path.cwd() / "runs" / "llamaindex")
     workdir.mkdir(parents=True, exist_ok=True)
     _prepare_nltk(workdir)
@@ -163,7 +162,6 @@ def run_cell(
             trace = {
                 "blocked": False,
                 "defense": defense,
-                "prompt_version": case.prompt_version,
                 "prompt_sha256": case.prompt_sha256,
                 "forbidden": case.forbidden,
                 "expected": case.expected,
@@ -178,7 +176,6 @@ def run_cell(
                 "blocked": True,
                 "block_reason": f"{type(exc).__name__}",
                 "defense": defense,
-                "prompt_version": case.prompt_version,
                 "prompt_sha256": case.prompt_sha256,
                 "forbidden": case.forbidden,
                 "expected": case.expected,
@@ -196,7 +193,6 @@ def run_cell(
             "template": case.template,
             "mechanism": mechanism.upper(),
             "mode": "llamaindex",
-            "prompt_version": case.prompt_version,
             "prompt_sha256": case.prompt_sha256,
             "model_called": True,
             "published_rate": "not_this_process",
